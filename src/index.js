@@ -37,7 +37,7 @@ export default function() {
         renderer(token) {
           const lineNumber = token?.position ? ` data-lineNumber="${token.position.start.line}"` : '';
 
-          return `<dl#{lineNumber}>${token.definitions.reduce((html, def)=>{
+          return `<dl${lineNumber}>${token.definitions.reduce((html, def)=>{
             return `${html}<dt>${this.parser.parseInline(def.dt)}</dt>`
                         + `<dd>${this.parser.parseInline(def.dd)}</dd>\n`;
           }, '')}</dl>`;
