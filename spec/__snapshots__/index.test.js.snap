@@ -1,5 +1,27 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Exceptions Skip parsing 4-space codefence 1`] = `
+"<pre><code>This is quoted text about hr::after
+</code></pre>
+"
+`;
+
+exports[`Exceptions Skip parsing inside of single backtick quotes 1`] = `
+"<p><code>This is quoted text about hr::after</code></p>
+"
+`;
+
+exports[`Exceptions Skip parsing inside of triple backtick quotes 1`] = `
+"<p><code>This is quoted text about hr::after</code></p>
+"
+`;
+
+exports[`Exceptions Skip parsing tabbed codefence 1`] = `
+"<pre><code>This is quoted text about hr::after
+</code></pre>
+"
+`;
+
 exports[`Multiline Definition Lists Block Token cannot be the Term of a multi-line definition 1`] = `
 "<h2>Header</h2>
 <dl><dt></dt><dd>Definition 1 of a single-line DL</dd>

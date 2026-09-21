@@ -4,13 +4,15 @@ export default function() {
       {
         name  : 'definitionListsSingleLine',
         level : 'block',
-        start(src) { return src.match(/\n[^\n]*?::[^\n]*/m)?.index; }, // Hint to Marked.js to stop and check for a match
+        start(src) { return src.match(/\n[^\n\`]*?::[^\n]*/m)?.index; }, // Hint to Marked.js to stop and check for a match
         tokenizer(src, tokens) {
-          const regex = /^([^\n]*?)::([^\n]*)(?:\n|$)/ym;
+          const regex = /^([^\n\`]*?)::([^\n]*)(?:\n|$)/ym;
           let match;
           let endIndex = 0;
           const definitions = [];
           while (match = regex.exec(src)) {
+            // Escape out of indented code blocks
+            if(match[0].match(/(?:    |\t)/)?.index == 0) return; 
             const originalLine = match[0];											// This line and below to handle conflict with emojis
             let firstLine = originalLine;											// Remove in V4 when definitionListsInline updated to
             this.lexer.inlineTokens(firstLine.trim())					// require spaces around `::`

@@ -83,3 +83,28 @@ describe('Multiline Definition Lists', () => {
     expect(marked(trimLines('Term 1\n::\nDefinition 1\n\n'))).toMatchSnapshot();
   });
 });
+
+describe('Exceptions', () => {
+  test(`Skip parsing inside of single backtick quotes`, function() {
+    marked.use(definitionLists());
+    expect(marked(trimLines('`This is quoted text about hr::after`'))).toMatchSnapshot();
+  });
+
+  test(`Skip parsing inside of triple backtick quotes`, function() {
+    marked.use(definitionLists());
+    expect(marked(trimLines('```This is quoted text about hr::after```'))).toMatchSnapshot();
+  });
+
+  test(`Skip parsing 4-space codefence`, function() {
+    marked.use(definitionLists());
+    expect(marked('    This is quoted text about hr::after')).toMatchSnapshot();
+  });
+
+  test(`Skip parsing tabbed codefence`, function() {
+    marked.use(definitionLists());
+    expect(marked('\tThis is quoted text about hr::after')).toMatchSnapshot();
+  });
+
+
+
+});
